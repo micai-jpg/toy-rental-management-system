@@ -2,7 +2,8 @@
 
 一、文件说明
   app.py            程序主体，所有页面和数据库操作都在这里
-  config.py         数据库连接参数（密码要改这里）
+  config.py         数据库连接参数（读环境变量，可被 config_local.py 覆盖）
+  config_local.py.example  本机密码模板，复制成 config_local.py 再填
   templates\        网页模板，base.html 是公共框架，其余是各个功能页面
   requirements.txt  需要安装的两个库
 
@@ -19,9 +20,13 @@
        v_toy_status、v_current_rental、sp_rent_toy、sp_return_toy
      （建库脚本见同目录的 toy_rental.sql，在 MySQL 里执行它即可）
 
-  3. 改密码
-     打开 config.py，把 "password": "3306" 改成你自己电脑 MySQL 的密码。
-     用户名默认 root，端口 3306，数据库名 toy_rental，这些按你的实际环境改。
+  3. 填数据库账号密码
+     把 config_local.py.example 复制一份，改名成 config_local.py，
+     在里面填你自己电脑的 MySQL 密码即可。
+     config_local.py 已被 .gitignore 排除，不会上传到任何仓库。
+     也可以不改文件，改用环境变量：
+       TOY_DB_HOST / TOY_DB_PORT / TOY_DB_USER / TOY_DB_PASSWORD / TOY_DB_NAME
+     默认值：主机 127.0.0.1，端口 3306，用户 root，库名 toy_rental。
 
   4. 启动
      在命令行进入本文件夹，执行：
