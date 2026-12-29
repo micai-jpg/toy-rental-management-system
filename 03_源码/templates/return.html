@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="panel">
+  <h2>办理玩具归还</h2>
+  <table>
+    <tr><th>租借号</th><th>会员姓名</th><th>玩具编号</th><th>租借日期</th><th>损坏费用</th><th>操作</th></tr>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.rental_id }}</td>
+      <td>{{ r.member_name }}</td>
+      <td>{{ r.toy_id }}</td>
+      <td>{{ r.rent_date }}</td>
+      <td>{{ r.damage_fee }}</td>
+      <td>
+        <form method="post" action="/return/do" style="display:flex;gap:8px;align-items:center;margin:0">
+          <input type="hidden" name="rental_id" value="{{ r.rental_id }}">
+          <input type="number" step="0.01" name="damage_fee" value="0" style="min-width:90px;width:90px">
+          <button class="small" type="submit">归还</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6" class="muted">当前没有待归还的记录</td></tr>
+    {% endfor %}
+  </table>
+</div>
+
+<div class="panel">
+  <h2>说明</h2>
+  <p class="muted" style="margin:0;line-height:1.9">
+    归还时前台调用存储过程 sp_return_toy，填写归还日期、登记损坏费用；损坏费大于 0 时玩具转为“维修”，否则放回“在库”。
+    同一笔记录重复归还会被过程直接拒绝。
+  </p>
+</div>
+{% endblock %}

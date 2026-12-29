@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>{% block title %}玩具出租管理系统{% endblock %}</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Microsoft YaHei","微软雅黑",sans-serif; background:#f2f4f7; color:#222; font-size:14px; }
+  header { background:#1f3a5f; color:#fff; padding:0 26px; height:54px; display:flex; align-items:center; gap:30px; }
+  header .logo { font-size:17px; font-weight:600; white-space:nowrap; }
+  nav a { color:#dbe6f5; text-decoration:none; margin-right:16px; font-size:14px; }
+  nav a:hover { color:#fff; }
+  .wrap { max-width:1040px; margin:20px auto; padding:0 16px; }
+  .cards { display:flex; gap:14px; margin-bottom:18px; }
+  .card { flex:1; background:#fff; border:1px solid #e2e6ee; border-radius:6px; padding:16px; }
+  .card .n { font-size:26px; font-weight:600; color:#1f3a5f; }
+  .card .t { color:#7a8699; margin-top:6px; }
+  .panel { background:#fff; border:1px solid #e2e6ee; border-radius:6px; padding:18px; margin-bottom:18px; }
+  .panel h2 { font-size:15px; margin:0 0 14px; color:#1f3a5f; font-weight:600; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { border:1px solid #e2e6ee; padding:8px 10px; text-align:left; }
+  th { background:#f7f9fc; font-weight:600; color:#41506b; }
+  tr:nth-child(even) td { background:#fbfcfe; }
+  form.inline { display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end; }
+  label { display:block; font-size:12px; color:#6b7789; margin-bottom:5px; }
+  input, select { padding:7px 9px; border:1px solid #cfd6e4; border-radius:4px; font-size:13px; min-width:130px; }
+  button { padding:8px 18px; background:#1f6fd0; color:#fff; border:none; border-radius:4px; cursor:pointer; font-size:13px; }
+  button:hover { background:#1a5cb0; }
+  button.small { padding:5px 12px; font-size:12px; }
+  .msg { padding:10px 14px; border-radius:4px; margin-bottom:16px; background:#eaf7ee; border:1px solid #b7e0c4; color:#1e6b39; }
+  .filters a { display:inline-block; padding:6px 14px; border:1px solid #cfd6e4; border-radius:15px; margin-right:8px; color:#41506b; text-decoration:none; font-size:13px; background:#fff; }
+  .filters a.on { background:#1f6fd0; color:#fff; border-color:#1f6fd0; }
+  .muted { color:#8a93a5; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">玩具出租管理系统</div>
+  <nav>
+    <a href="/">首页</a>
+    <a href="/toys">玩具管理</a>
+    <a href="/members">会员管理</a>
+    <a href="/rent">办理出租</a>
+    <a href="/return">办理归还</a>
+    <a href="/check">玩具盘点</a>
+    <a href="/shift">交接班</a>
+  </nav>
+</header>
+<div class="wrap">
+  {% if msg %}<div class="msg">{{ msg }}</div>{% endif %}
+  {% block content %}{% endblock %}
+</div>
+</body>
+</html>

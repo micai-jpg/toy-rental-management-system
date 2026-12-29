@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="panel">
+  <h2>玩具盘点</h2>
+  <form class="inline" method="post" action="/check/do">
+    <div><label>玩具</label>
+      <select name="toy_id">
+        {% for t in toys %}
+        <option value="{{ t.toy_id }}">玩具 {{ t.toy_id }}（{{ t.status }}）</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div><label>盘点结果</label>
+      <select name="result">
+        <option value="完好">完好</option>
+        <option value="损坏">损坏</option>
+        <option value="报废">报废</option>
+      </select>
+    </div>
+    <div><label>说明</label><input type="text" name="note" value="缺少一个零件"></div>
+    <div><label>盘点人</label>
+      <select name="emp_id">
+        {% for e in emps %}
+        <option value="{{ e.emp_id }}">{{ e.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div><button type="submit">保存盘点</button></div>
+  </form>
+</div>
+
+<div class="panel">
+  <h2>最近盘点记录</h2>
+  <table>
+    <tr><th>盘点号</th><th>盘点时间</th><th>玩具编号</th><th>盘点人</th><th>结果</th><th>说明</th></tr>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.check_id }}</td>
+      <td>{{ r.check_date }}</td>
+      <td>{{ r.toy_id }}</td>
+      <td>{{ r.emp_name }}</td>
+      <td>{{ r.result }}</td>
+      <td>{{ r.note or '' }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6" class="muted">暂无盘点记录</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

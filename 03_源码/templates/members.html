@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="panel">
+  <h2>会员入会</h2>
+  <form class="inline" method="post" action="/members/add">
+    <div><label>姓名</label><input type="text" name="name" value="陈晨" required></div>
+    <div><label>地址</label><input type="text" name="address" value="海淀区学院路5号"></div>
+    <div><label>联系电话</label><input type="text" name="phone" value="13900139005" required></div>
+    <div><label>押金</label><input type="number" step="0.01" name="deposit" value="100.00"></div>
+    <div><button type="submit">入会</button></div>
+  </form>
+</div>
+
+<div class="panel">
+  <h2>会员列表</h2>
+  <table>
+    <tr><th>会员号</th><th>姓名</th><th>地址</th><th>联系电话</th><th>入会时间</th><th>会员点数</th><th>押金</th></tr>
+    {% for m in members %}
+    <tr>
+      <td>{{ m.member_id }}</td>
+      <td>{{ m.name }}</td>
+      <td>{{ m.address }}</td>
+      <td>{{ m.phone }}</td>
+      <td>{{ m.join_time }}</td>
+      <td>{{ m.points }}</td>
+      <td>{{ m.deposit }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

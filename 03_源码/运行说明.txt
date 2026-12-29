@@ -1,0 +1,48 @@
+玩具出租管理系统 —— 网页程序运行说明
+
+一、文件说明
+  app.py            程序主体，所有页面和数据库操作都在这里
+  config.py         数据库连接参数（密码要改这里）
+  templates\        网页模板，base.html 是公共框架，其余是各个功能页面
+  requirements.txt  需要安装的两个库
+
+二、运行步骤
+  1. 装依赖（命令行里执行一次就行）
+       pip install flask pymysql
+     或者
+       pip install -r requirements.txt
+
+  2. 准备数据库
+     在 MySQL 里要有一个叫 toy_rental 的数据库，里面有 6 张表：
+       member、toy、employee、rental、inventory_check、shift
+     外加 2 个视图和 2 个存储过程：
+       v_toy_status、v_current_rental、sp_rent_toy、sp_return_toy
+     （建库脚本见同目录的 toy_rental.sql，在 MySQL 里执行它即可）
+
+  3. 改密码
+     打开 config.py，把 "password": "3306" 改成你自己电脑 MySQL 的密码。
+     用户名默认 root，端口 3306，数据库名 toy_rental，这些按你的实际环境改。
+
+  4. 启动
+     在命令行进入本文件夹，执行：
+       py app.py
+     看到 Running on http://127.0.0.1:5000 就说明起来了。
+
+  5. 打开浏览器
+     地址栏输入 127.0.0.1:5000
+
+三、页面功能
+  首页        统计玩具总数、在库数量、当前在借、会员人数，并列出在借明细
+  玩具管理    玩具进货录入（新增）、按状态筛选玩具列表（查询）
+  会员管理    会员入会（新增）、会员列表（查询）
+  办理出租    选会员、选在库玩具、选营业员，调用存储过程 sp_rent_toy
+  办理归还    列出在借记录，填损坏费后调用存储过程 sp_return_toy
+  玩具盘点    登记盘点结果，并按结果更新玩具状态
+  交接班      按班次时间段统计出租、归还笔数和损坏费，写入交接班表
+
+四、常见问题
+  页面报 1045 错误：密码不对，改 config.py。
+  页面报 1049 错误：数据库名不对，检查是不是 toy_rental。
+  页面报 1146 错误：表没建，先执行 toy_rental.sql。
+  打不开网页：端口被占用，把 app.py 最后一行的 5000 改成 5001 再运行，
+              浏览器访问 127.0.0.1:5001。

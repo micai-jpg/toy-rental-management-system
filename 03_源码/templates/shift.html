@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="panel">
+  <h2>交接班结转清</h2>
+  <form class="inline" method="post" action="/shift/do">
+    <div><label>营业员</label>
+      <select name="emp_id">
+        {% for e in emps %}
+        <option value="{{ e.emp_id }}">{{ e.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div><label>班次开始</label><input type="datetime-local" name="start_time" value="2026-11-19T00:00" required></div>
+    <div><label>班次结束</label><input type="datetime-local" name="end_time" value="2026-11-19T23:59" required></div>
+    <div><button type="submit">结转清</button></div>
+  </form>
+</div>
+
+<div class="panel">
+  <h2>交接班记录</h2>
+  <table>
+    <tr><th>班次号</th><th>营业员</th><th>开始时间</th><th>结束时间</th><th>出租笔数</th><th>归还笔数</th><th>损坏费合计</th></tr>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.shift_id }}</td>
+      <td>{{ r.emp_name }}</td>
+      <td>{{ r.start_time }}</td>
+      <td>{{ r.end_time }}</td>
+      <td>{{ r.rental_count }}</td>
+      <td>{{ r.return_count }}</td>
+      <td>{{ r.damage_fee_total }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

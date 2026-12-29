@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="panel">
+  <h2>办理玩具出租</h2>
+  <form class="inline" method="post" action="/rent/do">
+    <div><label>会员</label>
+      <select name="member_id">
+        {% for m in members %}
+        <option value="{{ m.member_id }}">{{ m.name }}（剩余 {{ m.points }} 点）</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div><label>在库玩具</label>
+      <select name="toy_id">
+        {% for t in toys %}
+        <option value="{{ t.toy_id }}">玩具 {{ t.toy_id }}（￥{{ t.price }}，附件 {{ t.attachment_count }} 件）</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div><label>经办营业员</label>
+      <select name="emp_id">
+        {% for e in emps %}
+        <option value="{{ e.emp_id }}">{{ e.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div><button type="submit">确认出租</button></div>
+  </form>
+</div>
+
+<div class="panel">
+  <h2>当前在借（视图 v_current_rental）</h2>
+  <table>
+    <tr><th>租借号</th><th>会员姓名</th><th>玩具编号</th><th>租借日期</th><th>损坏费用</th></tr>
+    {% for r in recent %}
+    <tr>
+      <td>{{ r.rental_id }}</td>
+      <td>{{ r.member_name }}</td>
+      <td>{{ r.toy_id }}</td>
+      <td>{{ r.rent_date }}</td>
+      <td>{{ r.damage_fee }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5" class="muted">暂无在借记录</td></tr>
+    {% endfor %}
+  </table>
+</div>
+
+<div class="panel">
+  <h2>说明</h2>
+  <p class="muted" style="margin:0;line-height:1.9">
+    确认后前台调用存储过程 sp_rent_toy，在同一个事务里插入租借记录、把玩具状态改为“出租”、扣减会员点数、累加当班营业员的出租笔数；
+    会员点数不足或玩具不在库时，过程回滚并返回失败提示，前台把提示显示在页面顶部。
+  </p>
+</div>
+{% endblock %}
